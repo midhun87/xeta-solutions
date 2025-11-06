@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base font */
+body {
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  background-color: #0a0a0a; /* Use the new dark background */
+  color: #e2e8f0; /* Light gray text for dark background */
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background-image: linear-gradient(90deg, #00c4ff, #A700FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+}
+
+/* Animated gradient background for Hero */
+.hero-gradient {
+  position: relative;
+  /* Remove background-image from the main element */
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  /* 1. Apply the image to the pseudo-element */
+  background-image: url("https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_bt6bgn.jpg");
+  background-size: cover;
+  background-position: center;
+
+  /* 2. Set the transparency level */
+  opacity: 0.3; /* Adjust this value (0.0 to 1.0) */
+
+  /* 3. Ensure this layer sits behind all content */
+  z-index: 0;
+}
+
+/* Floating animation */
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+.floating-delay {
+  animation: float 6s ease-in-out infinite 0.5s;
+}
+
+/* 3D Flip Card styles */
+.card {
+  perspective: 1500px;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.5rem; /* 24px */
+}
+.card-back {
+  transform: rotateY(180deg);
+  background-image: linear-gradient(
+    135deg,
+    #00c4ff,
+    #A700FF
+  ); /* Use new accent colors */
+}
+
+/* Animated CTA background */
+.cta-gradient {
+  background: linear-gradient(90deg, #00c4ff, #A700FF, #00c4ff);
+  background-.size: 200% auto;
+  animation: gradientShift 8s linear infinite;
+}
+
+/* Scroll-based Animations (activated by JS) */
+.observe-me {
+  transition: opacity 1s ease-out, transform 0.8s ease-out;
+}
+.fade-in {
+  opacity: 0;
+}
+.fade-in.is-visible {
+  opacity: 1;
+}
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+.slide-in-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+.slide-in-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.slide-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.slide-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.zoom-in {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.zoom-in.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* How It Works - Timeline */
+.timeline {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+/* The connecting line for desktop */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px; /* Aligns with the center of the icon */
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background-color: #00c4ff; /* Use new primary color */
+  z-index: 0;
+}
+.timeline-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 15%; /* Each step takes a portion of the width */
+}
+.timeline-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: #1a202c; /* Dark background for icons */
+  border: 2px solid #00c4ff; /* Use new primary color */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.5rem;
+  transition: all 0.3s ease;
+}
+.timeline-step:hover .timeline-icon {
+  background-color: #00c4ff;
+  border-color: #00ffc4;
+  transform: scale(1.1);
+}
+/* Mobile styles for timeline */
+@media (max-width: 767px) {
+  .timeline {
+    flex-direction: column;
+    align-items: center;
+  }
+  .timeline::before {
+    display: none; /* Hide horizontal line */
+  }
+  .timeline-step {
+    width: 80%;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Premium Hover Glow */
+.hover-glow {
+  transition: all 0.3s ease;
+  border: 1px solid #2d3748; /* Darker border for dark theme */
+  background-color: #1a202c; /* Dark background for cards */
+}
+.hover-glow:hover {
+  transform: translateY(-5px);
+  border-color: #00c4ff;
+  box-shadow: 0 10px 25px -5px rgba(0, 196, 255, 0.2),
+    0 8px 10px -6px rgba(0, 196, 255, 0.1); /* Use new primary color for shadow */
+}
+
+/* Modal specific styles */
+.modal {
+  display: flex; /* Always flex for React component */
+  position: fixed; /* Stay in place */
+  z-index: 1000; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.6); /* Black w/ opacity */
+  backdrop-filter: blur(8px); /* Blur effect */
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: linear-gradient(
+    135deg,
+    #1a202c,
+    #2d3748,
+    #1a202c
+  ); /* Darker gradient for modal */
+  margin: auto;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: fadeInScale 0.3s ease-out;
+  color: #e2e8f0; /* Light text for modal content */
+}
+
+.close-button {
+  color: #a0aec0;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: #e2e8f0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Product card image styling */
+.product-card-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain; /* Ensure the image fits within the bounds without cropping */
+}
+
+/* Section typography utilities */
+.section-eyebrow {
+  display: inline-block;
+  color: #00c4ff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #00c4ff;
+  background: rgba(0, 196, 255, 0.1);
+  border: 1px solid rgba(0, 196, 255, 0.3);
+  border-radius: 9999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem; /* 12px */
+}
+.section-title {
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.section-subtitle {
+  color: #e2e8f0;
+}
